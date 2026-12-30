@@ -1,169 +1,140 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   padding: 0;
   overflow: hidden;
+  height: 100dvh; /* современный вариант, лучше чем 100vh */
+  height: 100vh; /* fallback */
 }
 
-@keyframes rainbow {
-  0% {
-    background-position: 0%;
-  }
-  100% {
-    background-position: 100%;
-  }
+.box {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  height: 100vh;
+  background-image: url("z_nastupauschim_ng_4.jpg");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover; /* не искажает картинку */
+  border: 8px solid rgb(255, 48, 52);
+  border-radius: 20px;
+  overflow: hidden;
 }
 
+.maintext {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(12px, env(safe-area-inset-bottom, 12px));
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px 8px;
+  margin: 0;
+  list-style: none;
+}
+
+.text {
+  color: rgb(4, 69, 131);
+  font-family: cursive, "Comic Sans MS", sans-serif;
+  font-weight: bold;
+  text-align: center;
+  line-height: 1.2;
+  margin: 0;
+  /* Адаптивный размер шрифта */
+  font-size: clamp(1.4rem, 5.5vw, 3.2rem);
+
+  background: linear-gradient(
+    270deg,
+    rgb(118, 1, 1),
+    rgb(208, 135, 0),
+    yellow,
+    green,
+    blue,
+    white,
+    indigo,
+    violet
+  );
+  background-size: 400%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: rainbow 3.5s linear infinite;
+}
+
+.time {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  width: 100%;
+  max-width: 600px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  gap: 6px;
+}
+
+.timer {
+  flex: 1;
+  text-align: center;
+  min-width: 0;
+}
+
+.timer p {
+  margin: 0 0 4px;
+  color: white;
+  font-size: clamp(0.75rem, 2.5vw, 1.1rem);
+  background-color: rgba(102, 2, 196, 0.7);
+  border-radius: 6px 6px 0 0;
+  padding: 2px 4px;
+}
+
+.timer h2 {
+  margin: 0;
+  color: white;
+  font-size: clamp(1.1rem, 4vw, 2.4rem);
+  background-color: rgba(102, 2, 196, 0.55);
+  border-radius: 0 0 6px 6px;
+  padding: 4px 2px;
+  font-weight: bold;
+}
+
+/* Снежинки */
 .snowflake {
   position: absolute;
-  top: -10px; /* Начальная позиция снега */
-  background: white; /* Цвет снега */
-  border-radius: 50%; /* Круглая форма */
-  opacity: 0.8; /* Прозрачность снега */
-  animation: fall linear infinite; /* Анимация падения */
-  width: 10px; /* Размер снежинки */
-  height: 10px; /* Размер снежинки */
+  top: -10px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  width: 8px;
+  height: 8px;
+  animation: fall linear forwards;
+  pointer-events: none;
 }
 
 @keyframes fall {
-  0% {
-    transform: translateY(0); /* Начальная позиция */
-  }
-  100% {
-    transform: translateY(100vh); /* Конечная позиция */
+  to {
+    transform: translateY(110dvh);
   }
 }
 
-@media screen and (min-width: 320px) {
-  .box {
-    display: block;
-    text-align: end;
-    background-image: url("z_nastupauschim_ng_4.jpg");
-    background-repeat: no-repeat;
-    background-size: 100% 100%;
-    border: solid 8px;
-    border-radius: 20px;
-    border-color: rgb(255, 48, 52);
-    height: 100vh;
-    width: 100vw;
-    position: relative; /* Добавлено для позиционирования */
-  }
-
-  ol {
-    list-style-type: none;
-    margin: auto;
-    padding: 0px;
-  }
-
-  .maintext {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 100% 0px 0px 0px;
-    position: absolute;
-    bottom: 10%;
-    width: 100%;
-  }
-
-  .text {
-    color: rgb(4, 69, 131);
-    font-family: cursive;
-    font-weight: bold;
-    font-size: 2.4em;
-    text-align: center;
-    background: linear-gradient(
-      270deg,
-      rgb(118, 1, 1),
-      rgb(208, 135, 0),
-      yellow,
-      green,
-      blue,
-      white,
-      indigo,
-      violet
-    );
-    background-size: 400%; /* Увеличиваем размер фона для анимации */
-    -webkit-background-clip: text; /* Обрезаем фон по тексту */
-    -webkit-text-fill-color: transparent; /* Делаем цвет текста прозрачным */
-    animation: rainbow 3.5s linear infinite;
-  }
-
-  .time {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    width: 100%;
-  }
-
-  h2 {
-    color: white;
-    font-size: 1em;
-  }
-
-  .timer > p,
-  .timer > #day,
-  .timer > #hrs,
-  .timer > #min,
-  .timer > #sec {
-    color: white;
-    background-color: rgb(102, 2, 196, 0.55);
-    font-size: 1em;
-    text-align: center;
-  }
+@keyframes rainbow {
+  0% { background-position: 0%; }
+  100% { background-position: 100%; }
 }
 
-@media screen and (min-width: 426px) and (max-width: 768px) {
-  .timer > p,
-  .timer > #day,
-  .timer > #hrs,
-  .timer > #min,
-  .timer > #sec {
-    font-size: 1.1em;
-  }
-  h2 {
-    font-size: 1.2em;
+/* Дополнительная подстраховка для очень маленьких экранов */
+@media (max-height: 600px) {
+  .maintext {
+    bottom: 4px;
+    gap: 4px;
   }
   .text {
-    font-size: 1.5em;
-  }
-  .maintext {
-    bottom: 0.5%;
-  }
-}
-
-@media screen and (min-width: 769px) and (max-width: 1024px) {
-  .timer > p,
-  .timer > #day,
-  .timer > #hrs,
-  .timer > #min,
-  .timer > #sec {
-    font-size: 1.15em;
-  }
-  h2 {
-    font-size: 1.5em;
-  }
-  .text {
-    font-size: 1.85em;
-  }
-  .maintext {
-    bottom: 0.5%;
-  }
-}
-
-@media screen and (min-width: 1025px) {
-  .timer > p,
-  .timer > #day,
-  .timer > #hrs,
-  .timer > #min,
-  .timer > #sec {
-    font-size: 2.5em;
-  }
-  h2 {
-    font-size: 2.8em;
-  }
-  .text {
-    font-size: 3.3em;
-  }
-  .maintext {
-    bottom: 2%;
+    font-size: clamp(1.1rem, 4.5vw, 1.8rem);
   }
 }
