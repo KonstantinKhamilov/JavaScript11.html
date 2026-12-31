@@ -8,14 +8,14 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #111;
+  background: #000;
 }
 
 .box {
   position: fixed;
   inset: 0;
-  background: url("z_nastupauschim_ng_4.jpg") center center / contain no-repeat;
-  background-color: #1a0a00;
+  background: url("z_nastupauschim_ng_4.jpg") center center / cover no-repeat;
+  overflow: hidden;
 }
 
 .maintext {
@@ -30,7 +30,8 @@ html, body {
   gap: 4px;
   padding: 8px 6px calc(10px + env(safe-area-inset-bottom, 6px));
   list-style: none;
-  background: linear-gradient(transparent, rgba(0,0,0,0.55));
+  background: linear-gradient(transparent, rgba(0,0,0,0.5));
+  z-index: 2;
 }
 
 .text {
@@ -77,57 +78,59 @@ html, body {
   font-weight: bold;
 }
 
-/* ===== Медиазапросы ===== */
-
-/* Очень маленькие телефоны (до 320px) */
-@media (max-width: 320px) {
-  .text { font-size: 0.75rem; }
-  .timer { max-width: 60px; }
-  .timer p { font-size: 0.45rem; }
-  .timer h2 { font-size: 0.7rem; }
-  .maintext { gap: 2px; padding-bottom: 6px; }
+/* Снежинки */
+.snowflake {
+  position: absolute;
+  top: -10px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.85;
+  width: 6px;
+  height: 6px;
+  animation: fall linear forwards;
+  pointer-events: none;
+  z-index: 1;
 }
 
-/* Маленькие телефоны (321–375px) */
+@keyframes fall {
+  to { transform: translateY(110dvh); }
+}
+
+/* ===== Медиазапросы ===== */
+
+@media (max-width: 320px) {
+  .text { font-size: 0.75rem; }
+  .timer p { font-size: 0.45rem; }
+  .timer h2 { font-size: 0.7rem; }
+}
+
 @media (min-width: 321px) and (max-width: 375px) {
   .text { font-size: 0.85rem; }
-  .timer { max-width: 70px; }
   .timer p { font-size: 0.55rem; }
   .timer h2 { font-size: 0.8rem; }
 }
 
-/* Обычные телефоны (376–480px) */
 @media (min-width: 376px) and (max-width: 480px) {
   .text { font-size: 1rem; }
-  .timer { max-width: 80px; }
   .timer p { font-size: 0.65rem; }
   .timer h2 { font-size: 0.95rem; }
 }
 
-/* Крупные телефоны / маленькие планшеты (481–768px) */
 @media (min-width: 481px) and (max-width: 768px) {
   .text { font-size: 1.3rem; }
-  .timer { max-width: 100px; }
   .timer p { font-size: 0.8rem; }
   .timer h2 { font-size: 1.2rem; }
-  .maintext { padding-bottom: 14px; }
 }
 
-/* Планшеты (769–1024px) */
 @media (min-width: 769px) and (max-width: 1024px) {
   .text { font-size: 1.7rem; }
-  .timer { max-width: 120px; }
   .timer p { font-size: 0.95rem; }
   .timer h2 { font-size: 1.5rem; }
-  .maintext { padding-bottom: 18px; }
 }
 
-/* Ноутбуки и компьютеры (1025px и больше) */
 @media (min-width: 1025px) {
   .text { font-size: 2.2rem; }
-  .timer { max-width: 140px; }
   .timer p { font-size: 1.1rem; }
   .timer h2 { font-size: 1.9rem; }
-  .maintext { padding-bottom: 24px; }
   .time { max-width: 700px; }
 }
