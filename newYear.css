@@ -8,13 +8,14 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #000;
+  background: #111;
 }
 
 .box {
   position: fixed;
   inset: 0;
-  background: url("z_nastupauschim_ng_4.jpg") center / cover no-repeat;
+  background: url("z_nastupauschim_ng_4.jpg") center center / contain no-repeat;
+  background-color: #1a0a00;
 }
 
 .maintext {
@@ -26,10 +27,10 @@ html, body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 10px 8px calc(12px + env(safe-area-inset-bottom, 8px));
+  gap: 4px;
+  padding: 8px 6px calc(10px + env(safe-area-inset-bottom, 6px));
   list-style: none;
-  background: linear-gradient(transparent, rgba(0,0,0,0.5));
+  background: linear-gradient(transparent, rgba(0,0,0,0.55));
 }
 
 .text {
@@ -37,23 +38,23 @@ html, body {
   font-family: cursive, sans-serif;
   font-weight: bold;
   text-align: center;
-  line-height: 1.15;
-  text-shadow: 0 2px 8px #000;
+  line-height: 1.1;
+  text-shadow: 0 2px 6px #000;
   max-width: 100%;
-  padding: 0 6px;
+  padding: 0 4px;
 }
 
 .time {
   display: flex;
-  justify-content: space-around;
+  justify-content: center;
   width: 100%;
-  max-width: 480px;
-  gap: 4px;
+  gap: 3px;
   list-style: none;
+  padding: 0 4px;
 }
 
 .timer {
-  flex: 1;
+  flex: 1 1 0;
   text-align: center;
   min-width: 0;
 }
@@ -61,47 +62,72 @@ html, body {
 .timer p, .timer h2 {
   margin: 0;
   color: white;
-  background: rgba(102, 2, 196, 0.65);
+  background: rgba(102, 2, 196, 0.7);
+  white-space: nowrap;
 }
 
 .timer p {
-  border-radius: 6px 6px 0 0;
-  padding: 2px;
+  border-radius: 5px 5px 0 0;
+  padding: 1px 2px;
 }
 
 .timer h2 {
-  border-radius: 0 0 6px 6px;
-  padding: 4px 2px;
+  border-radius: 0 0 5px 5px;
+  padding: 3px 2px;
   font-weight: bold;
 }
 
-/* ===== Оптимизация под разные экраны ===== */
+/* ===== Медиазапросы ===== */
 
-/* Очень узкие телефоны */
-@media (max-width: 360px) {
-  .text { font-size: 0.95rem; }
+/* Очень маленькие телефоны (до 320px) */
+@media (max-width: 320px) {
+  .text { font-size: 0.75rem; }
+  .timer { max-width: 60px; }
+  .timer p { font-size: 0.45rem; }
+  .timer h2 { font-size: 0.7rem; }
+  .maintext { gap: 2px; padding-bottom: 6px; }
+}
+
+/* Маленькие телефоны (321–375px) */
+@media (min-width: 321px) and (max-width: 375px) {
+  .text { font-size: 0.85rem; }
+  .timer { max-width: 70px; }
+  .timer p { font-size: 0.55rem; }
+  .timer h2 { font-size: 0.8rem; }
+}
+
+/* Обычные телефоны (376–480px) */
+@media (min-width: 376px) and (max-width: 480px) {
+  .text { font-size: 1rem; }
+  .timer { max-width: 80px; }
   .timer p { font-size: 0.65rem; }
   .timer h2 { font-size: 0.95rem; }
 }
 
-/* Обычные телефоны */
-@media (min-width: 361px) and (max-width: 480px) {
-  .text { font-size: 1.1rem; }
-  .timer p { font-size: 0.75rem; }
-  .timer h2 { font-size: 1.1rem; }
-}
-
-/* Крупные телефоны / маленькие планшеты */
+/* Крупные телефоны / маленькие планшеты (481–768px) */
 @media (min-width: 481px) and (max-width: 768px) {
-  .text { font-size: 1.4rem; }
-  .timer p { font-size: 0.9rem; }
-  .timer h2 { font-size: 1.4rem; }
+  .text { font-size: 1.3rem; }
+  .timer { max-width: 100px; }
+  .timer p { font-size: 0.8rem; }
+  .timer h2 { font-size: 1.2rem; }
+  .maintext { padding-bottom: 14px; }
 }
 
-/* Планшеты и больше */
-@media (min-width: 769px) {
-  .text { font-size: 2rem; }
+/* Планшеты (769–1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .text { font-size: 1.7rem; }
+  .timer { max-width: 120px; }
+  .timer p { font-size: 0.95rem; }
+  .timer h2 { font-size: 1.5rem; }
+  .maintext { padding-bottom: 18px; }
+}
+
+/* Ноутбуки и компьютеры (1025px и больше) */
+@media (min-width: 1025px) {
+  .text { font-size: 2.2rem; }
+  .timer { max-width: 140px; }
   .timer p { font-size: 1.1rem; }
-  .timer h2 { font-size: 1.8rem; }
-  .maintext { padding-bottom: 20px; }
+  .timer h2 { font-size: 1.9rem; }
+  .maintext { padding-bottom: 24px; }
+  .time { max-width: 700px; }
 }
