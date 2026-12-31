@@ -8,21 +8,13 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: #111;
+  background: #000;
 }
 
 .box {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  width: 100%;
-  height: 100%;
-  background-image: url("z_nastupauschim_ng_4.jpg");
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: cover;
+  inset: 0;
+  background: url("z_nastupauschim_ng_4.jpg") center / cover no-repeat;
 }
 
 .maintext {
@@ -37,7 +29,7 @@ html, body {
   gap: 6px;
   padding: 10px 8px calc(12px + env(safe-area-inset-bottom, 8px));
   list-style: none;
-  background: linear-gradient(to top, rgba(0,0,0,0.5), transparent 65%);
+  background: linear-gradient(transparent, rgba(0,0,0,0.5));
 }
 
 .text {
@@ -46,19 +38,16 @@ html, body {
   font-weight: bold;
   text-align: center;
   line-height: 1.15;
-  margin: 0;
-  font-size: clamp(0.8rem, 3.5vw, 1.8rem);
   text-shadow: 0 2px 8px #000;
   max-width: 100%;
   padding: 0 6px;
-  word-break: break-word;
 }
 
 .time {
   display: flex;
   justify-content: space-around;
   width: 100%;
-  max-width: 460px;
+  max-width: 480px;
   gap: 4px;
   list-style: none;
 }
@@ -69,37 +58,50 @@ html, body {
   min-width: 0;
 }
 
-.timer p {
-  margin: 0 0 2px;
+.timer p, .timer h2 {
+  margin: 0;
   color: white;
-  font-size: clamp(0.65rem, 2.1vw, 0.9rem);
-  background: rgba(102, 2, 196, 0.8);
+  background: rgba(102, 2, 196, 0.65);
+}
+
+.timer p {
   border-radius: 6px 6px 0 0;
   padding: 2px;
 }
 
 .timer h2 {
-  margin: 0;
-  color: white;
-  font-size: clamp(0.9rem, 3.2vw, 1.7rem);
-  background: rgba(102, 2, 196, 0.55);
   border-radius: 0 0 6px 6px;
   padding: 4px 2px;
   font-weight: bold;
 }
 
-.snowflake {
-  position: absolute;
-  top: -10px;
-  background: white;
-  border-radius: 50%;
-  opacity: 0.8;
-  width: 6px;
-  height: 6px;
-  animation: fall linear forwards;
-  pointer-events: none;
+/* ===== Оптимизация под разные экраны ===== */
+
+/* Очень узкие телефоны */
+@media (max-width: 360px) {
+  .text { font-size: 0.95rem; }
+  .timer p { font-size: 0.65rem; }
+  .timer h2 { font-size: 0.95rem; }
 }
 
-@keyframes fall {
-  to { transform: translateY(110dvh); }
+/* Обычные телефоны */
+@media (min-width: 361px) and (max-width: 480px) {
+  .text { font-size: 1.1rem; }
+  .timer p { font-size: 0.75rem; }
+  .timer h2 { font-size: 1.1rem; }
+}
+
+/* Крупные телефоны / маленькие планшеты */
+@media (min-width: 481px) and (max-width: 768px) {
+  .text { font-size: 1.4rem; }
+  .timer p { font-size: 0.9rem; }
+  .timer h2 { font-size: 1.4rem; }
+}
+
+/* Планшеты и больше */
+@media (min-width: 769px) {
+  .text { font-size: 2rem; }
+  .timer p { font-size: 1.1rem; }
+  .timer h2 { font-size: 1.8rem; }
+  .maintext { padding-bottom: 20px; }
 }
