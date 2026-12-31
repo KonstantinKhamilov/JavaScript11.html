@@ -5,7 +5,7 @@
 html, body {
   margin: 0;
   padding: 0;
-  height: 50%;
+  height: 100%;
   overflow: hidden;
 }
 
@@ -13,15 +13,35 @@ html, body {
   position: relative;
   width: 100%;
   height: 100%;
-  min-height: 100dvh;
   min-height: 100vh;
-  background-image: url("z_nastupauschim_ng_4.jpg");
+  min-height: 100dvh;
+
+  background-image: url("new_year_original_enhanced.jpg");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
+
   border: 6px solid rgb(255, 48, 52);
   border-radius: 16px;
+  background-color: #111;
   overflow: hidden;
+}
+
+
+.box-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+  object-position: center; 
+  z-index: 1; 
+}
+
+@media (max-width: 500px) {
+  .box {
+    background-image: url("new_year_greeting_9x16.jpg");
+  }
 }
 
 .maintext {
@@ -33,6 +53,7 @@ html, body {
   display: flex;
   flex-direction: column;
   align-items: center;
+  z-index: 2;
   gap: 6px;
   padding: 10px 8px calc(10px + env(safe-area-inset-bottom, 8px));
   margin: 0;
@@ -98,6 +119,7 @@ html, body {
   height: 7px;
   animation: fall linear forwards;
   pointer-events: none;
+  z-index: 3;
 }
 
 @keyframes fall {
